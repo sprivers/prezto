@@ -12,19 +12,26 @@ fi
 
 # Customize to your needs...
 source ~/Documents/repos/clario/dev-helpers/ninja-sa/ninja_cloud_sa.sh
+source ~/Documents/repos/clario/dev-helpers/git-worktree-flow/git-worktree-flow.sh
 
 export JAVA_HOME=`/usr/libexec/java_home -v 11`
 export DEV_HELPERS_HOME=/Users/sprivers/Documents/repos/clario/dev-helpers
 
 alias sammy='$DEV_HELPERS_HOME/sammy/sammy.sh'
 alias yammy='$DEV_HELPERS_HOME/sammy/yammy.sh'
+alias dbt-switch-project='$DEV_HELPERS_HOME/dbt-switch-project/switch-project.sh'
 
 alias clario='cd /Users/sprivers/Documents/repos/clario'
 
 alias plantUML='java -jar /Users/sprivers/Documents/repos/special/plantuml-1.2022.6.jar'
 alias tail='fn() { aws logs tail $1 --follow };fn'
 alias tail-automations='tail /ecs/dev-automation-service'
+alias tail-qa-core-ui='tail /ecs/qa-core-ui'
 alias tail-prod-automations='tail /ecs/prod-automation-service'
+alias tail-prod-api='tail prod-pnix-api'
+alias gitprune='git remote prune origin'
+alias glt='git log --oneline --decorate --graph --all'
+alias glta='git log --graph --pretty='\''%Cred%h%Creset -%C(auto)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset'\'' --all'
 
 switch-creds dev
 
@@ -119,7 +126,11 @@ function api-pinhole() {
   fi
 }
 
+alias vim=nvim
 
+alias unfukit='brew install --cask --force docker'
+
+# alias updocker='brew upgrade --cask docker --force'
 
 
 #THIS MUST BE AT THE END OF THE FILE FOR SDKMAN TO WORK!!!
@@ -127,3 +138,19 @@ function api-pinhole() {
 # [[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
 
 # eval "$(oh-my-posh init zsh)"
+
+# Created by `pipx` on 2023-05-23 18:18:56
+export PATH="$PATH:/Users/sprivers/.local/bin"
+
+
+export PATH="/Users/sprivers/.local/bin:$PATH"
+
+
+### MANAGED BY RANCHER DESKTOP START (DO NOT EDIT)
+export PATH="/Users/sprivers/.rd/bin:$PATH"
+### MANAGED BY RANCHER DESKTOP END (DO NOT EDIT)
+
+DISABLE_UPDATE_PROMPT=true
+
+# Added by Antigravity
+export PATH="/Users/sprivers/.antigravity/antigravity/bin:$PATH"
