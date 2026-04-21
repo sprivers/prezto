@@ -102,7 +102,6 @@ function api-pinhole() {
        switch-creds $env
        echo "Authorizing $env API ingress from HQ"
        aws ec2 authorize-security-group-ingress --group-id $group_id --protocol tcp --port 80 --source-group sg-3d374a59
-       #aws ec2 authorize-security-group-ingress --group-id $group_id --protocol tcp --port 80 --cidr 192.168.10.0/24
        if [ $? -eq 0  ];
        then
          echo "Authorized"
@@ -114,7 +113,6 @@ function api-pinhole() {
        switch-creds $env
        echo "Revoking $env API ingress from HQ"
        aws ec2 revoke-security-group-ingress --group-id $group_id --protocol tcp --port 80 --source-group sg-3d374a59
-       #aws ec2 revoke-security-group-ingress --group-id $group_id --ip-permissions '[{"IpProtocol": "tcp", "FromPort": 80, "ToPort": 80, "IpRanges": [{"CidrIp": "192.168.10.0/24"}]}]'
        if [ $? -eq 0  ];
        then
          echo "Revoked"
@@ -130,12 +128,6 @@ alias vim=nvim
 
 alias unfukit='brew install --cask --force docker'
 
-# alias updocker='brew upgrade --cask docker --force'
-
-
-#THIS MUST BE AT THE END OF THE FILE FOR SDKMAN TO WORK!!!
-# export SDKMAN_DIR="$HOME/.sdkman"
-# [[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
 
 # eval "$(oh-my-posh init zsh)"
 
@@ -146,11 +138,5 @@ export PATH="$PATH:/Users/sprivers/.local/bin"
 export PATH="/Users/sprivers/.local/bin:$PATH"
 
 
-### MANAGED BY RANCHER DESKTOP START (DO NOT EDIT)
-export PATH="/Users/sprivers/.rd/bin:$PATH"
-### MANAGED BY RANCHER DESKTOP END (DO NOT EDIT)
-
 DISABLE_UPDATE_PROMPT=true
 
-# Added by Antigravity
-export PATH="/Users/sprivers/.antigravity/antigravity/bin:$PATH"
